@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSRSPS Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('assets/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    /* ── Header / Nav ── */
+    header {
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    header .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 240px;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    header nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover,
+    header nav a.active { color: #f0c040; }
+
+    /* ── Page wrapper ── */
+    .page-wrapper {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
+
+    .aidan-side {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .brand-wrap {
+        gap: 10px;
+      }
+
+      .aidan-side {
+        width: 52px;
+        height: 52px;
+      }
+    }
+
+    h1.guide-title {
+      text-align: center;
+      color: #f0c040;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .guide-subtitle {
+      text-align: center;
+      color: #ccc;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    /* ── Section Tabs ── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      background: rgba(0, 0, 0, 0.55);
+      border: 2px solid #555;
+      color: #ccc;
+      padding: 10px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #f0c040;
+      color: #f0c040;
+    }
+
+    .tab-btn.active {
+      background: rgba(240, 192, 64, 0.18);
+      border-color: #f0c040;
+      color: #f0c040;
+    }
+
+    /* ── Section panels ── */
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      color: #f0c040;
+      font-size: 24px;
+      margin: 0;
+    }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      flex: 1;
+      min-width: 160px;
+      max-width: 300px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 4px;
+      text-align: right;
+    }
+
+    .progress-bar-bg {
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #f0c040;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* ── Step list ── */
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(240,192,64,0.25);
+      border-radius: 8px;
+      padding: 14px 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .step-item.done {
+      border-color: rgba(240,192,64,0.6);
+      background: rgba(240,192,64,0.07);
+    }
+
+    .step-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Custom checkbox */
+    .step-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 2px solid #f0c040;
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+      margin-top: 1px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .step-checkbox:checked {
+      background: #f0c040;
+    }
+
+    .step-checkbox:checked::after {
+      content: "✓";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #000;
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .step-text {
+      flex: 1;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .step-item.done .step-text {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    /* ── Additional Info toggle ── */
+    .info-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      margin-left: 32px;
+      background: none;
+      border: 1px solid rgba(240,192,64,0.4);
+      color: #f0c040;
+      font-size: 12px;
+      font-family: 'Roboto', sans-serif;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .info-toggle:hover { background: rgba(240,192,64,0.12); }
+
+    .info-toggle .arrow {
+      display: inline-block;
+      transition: transform 0.25s;
+      font-style: normal;
+    }
+
+    .info-toggle.open .arrow { transform: rotate(90deg); }
+
+    .extra-info {
+      display: none;
+      margin-top: 8px;
+      margin-left: 32px;
+      background: rgba(240,192,64,0.07);
+      border-left: 3px solid #f0c040;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.7;
+    }
+
+    .extra-info.open { display: block; }
+
+    /* ── Reset button ── */
+    .reset-btn {
+      margin-top: 24px;
+      background: none;
+      border: 1px solid #c0392b;
+      color: #e74c3c;
+      padding: 8px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .reset-btn:hover {
+      background: rgba(231,76,60,0.15);
+      color: #ff6b6b;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      text-align: center;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="brand-wrap">
+        <img src="assets/aidan.webp" alt="Aidan" class="aidan-side">
+        <span style="font-size:32px; font-weight:bold; color:#f0c040; letter-spacing:2px;">OSRSPS</span>
+        <img src="assets/aidan.webp" alt="Aidan" class="aidan-side">
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <h1 class="guide-title">📖 OSRSPS Guide</h1>
+    <p class="guide-subtitle">Tick off each step as you complete it — your progress is saved automatically.</p>
+
+    <!-- Section Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-section="early">⚔️ Early Game</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         EARLY GAME SECTION
+    ═══════════════════════════════════════ -->
+    <div id="section-early" class="section-panel active">
+      <div class="section-header">
+        <h2>⚔️ Early Game</h2>
+        <div class="progress-wrap">
+          <div class="progress-label" id="label-early">0 / 0 steps</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="bar-early"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="step-list" id="steps-early">
+
+        <li class="step-item" data-section="early" data-index="0">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Create your account and log in for the first time.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="1">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Run north and select EXP rates with XP-Rate Tutor.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="2">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Pick your gamemode and vote straight after.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="3">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Follow the guide until you need to kill cows. Kill cows if its not too packed.(Free 100k)</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="4">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Run NW and look for Brother Tranquility and check the steps below in the additional info.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Pick option 1 then option 2. Now pick your god, after you have done this you will want to always wear the halo that you will get from him. This will give you points that you can spend inside his shop later.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="5">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Bank everything and run north to the thieving stalls. Do them till level 70 for 1m cash.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            <ul>
+              <li>Crafting stall - Level 1.</li>
+              <li>Food stall - Level 15.</li>
+              <li>General stall - Level 30.</li>
+              <li>Magic stall - Level 50.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="6">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Go SW and trade Wunstahb and buy the following items.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            <ul>
+              <li>GENERAL - Hammer, Spade, Tinderbox, Chisel, Knife, Sheers.</li>
+              <li>MELEE - All Scimitars from iron+, full initiate.</li>
+              <li>RANGED - Ava's accumulator, Amulet of accuracy.</li>
+              <li>MISC ARMOURY - Barrows gloves, Iced gloves.</li>
+              <li>FOOD - 200 Trout. (right click buy noted)</li>
+              <li>CRAFTING - 10 Needle, 10 Thread, 10 Ball of wool. (right click buy noted)</li>
+              <li>CONSTRUCTION - 5 bagged plant 1s, Saw.</li>
+              <li>FARMING - Rake, Secateurs, Seed dibber, Gardening trowel, 1 Watering can.</li>
+              <li>FISHING - Small fishing net, Fishing rod, Fly fishing rod, Harpoon, Lobster pot.</li>
+              <li>HERBLORE - Pestle and mortar, 10 Water filled vial packs.</li>
+              <li>HUNTER - 5 Box traps.</li>
+              <li>MINING - Buy all pickaxes.</li>
+              <li>SMITHING - Buy all moulds.</li>
+              <li>WOODCUTTING - Buy all axes.</li>
+
+            </ul>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="7">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Discovery prep before wintertodt.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            <ul>
+              <li>Buy a house north east.</li>
+              <li>Teleport to Laboratory &amp; read the Discovery book in the middle of the room then select Basic beings.</li>
+              <li>Start with killing cows. You need to kill at least 3 for 10 crafting.</li>
+              <li>Open up worn equipment tab and click on the eye to check to see what npcs you will need to kill to get research notes.</li>
+              <li>After killing all them and getting the notes from each one, get coins and teleport to Al-kharid agility course, then tan your cowhide into leather and get 10 crafting.</li>
+              <li>Get a pickaxe &amp; Hammer out of the bank and teleport to Varrock mine and get 3 copper, 3 tin ore.</li>
+              <li>Smith them and get 10 smithing.</li>
+              <li>Bank and get out Saw, Hammer, Bagged plants, Watering can, Coins.</li>
+              <li>Go to your house and build a garden and put the plants in the garden to get 15 construction.</li>
+              <li>Teleport back to the Laboratory &amp; start the guide for Discovery and follow the tutorial.</li>
+              <li>Use all the supplys from the tutorial then after you used them all and publish theory when you have the books. Do this till level 55 Discovery and put on skill bosses on the book in the middle of the table.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="8">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Get your axes out and tinderbox then get 50 Firemaking and go to wintertodt till 99 firemaking.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="9">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Go back to thieving stalls till 97 Thieving, then go to master farmers from 97-99.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Stay on stalls until 97 Thieving, then switch over to master farmers for the final stretch to 99.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="10">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Buy more bagged plants to get 15 Farming if you don't already, then fill the rest of the inventory with oak plants and do 1 full inventory.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            You will need 3 watering cans, a saw, a hammer, and the rest of the inventory filled with bagged plants.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="11">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Start doing farm runs and don't forget to do them.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="12">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Cut until you have 1300 Mahogany logs, turn them into planks, then go to Butler HQ and hire a butler for your POH. Make a dining room and make mahogany tables to 99 Construction.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Might have some logs from Wintertodt. Go Teleports &gt; Skilling &gt; Construction, then Butler HQ to hire a butler. Make all the logs into planks at the sawmill. There's a bank next to the sawmill. Make sure you get everything ready first because you will be using your voting EXP book for Construction.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="13">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Finish off Woodcutting at redwood tree to 99 Woodcutting.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="14">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Get 1 bird snare out and teleport to Feldip Hills to catch 2 Crimson swifts NE, then set up for a bird run on Fossil Island.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Get your coins, hammer, chisel, and hop seeds out, then buy 4 clockworks from Wunstahb at home. Teleport to Seers and cut 4 oak logs, then teleport to Fossil Island and do a bird run. Don't forget to tag the teleport trees when doing the run.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="15">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Train Fishing till 43 and do some Agility till your birdhouse run is ready. If you're not 35 Hunter yet then do another birdhouse run.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Go back to doing Agility till your birdhouse is ready and do it again. If you are 35 Hunter then skip doing another birdhouse run.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="early" data-index="16">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Get a knife and do aerial fishing till 63 Hunter.</span>
+          </div>
+        </li>
+
+      </ul>
+      <button class="reset-btn" data-section="early">Reset Early Game Progress</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         MID GAME SECTION
+    ═══════════════════════════════════════ -->
+    <div id="section-mid" class="section-panel">
+      <div class="section-header">
+        <h2>🛡️ Mid Game</h2>
+        <div class="progress-wrap">
+          <div class="progress-label" id="label-mid">0 / 0 steps</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="bar-mid"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="step-list" id="steps-mid">
+
+        <li class="step-item" data-section="mid" data-index="0">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Train Attack, Strength, and Defence to 70/70/70.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with the best mid-game training spots on OSRSPS and any XP-boosting gear or bonuses available.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="1">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Complete the medium-tier quest line(s) for useful rewards.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="2">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Obtain your first piece of boss-tier equipment.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with which bosses are accessible at this stage and what gear upgrades to prioritise on OSRSPS.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="3">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Level a support skill to 60 (e.g. Prayer, Herblore, or Fletching).</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="4">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Accumulate 500 Slayer points and unlock an important reward.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with recommended Slayer point spends on OSRSPS (e.g. Slayer helm, extend tasks, block list).
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="5">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Unlock and use the best-in-slot Prayer book for your playstyle.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="6">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Complete your first medium-level boss kill (solo).</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with which mid-tier boss is recommended for first-timers on OSRSPS and how to get there.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="7">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Reach 99 in your first skill.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="8">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Obtain a complete set of mid-tier armour (e.g. Barrows or server equivalent).</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with the best armour sets available at the mid-game tier on OSRSPS and how to obtain them.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="mid" data-index="9">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Join a team or clan and participate in a group boss event.</span>
+          </div>
+        </li>
+
+      </ul>
+      <button class="reset-btn" data-section="mid">Reset Mid Game Progress</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         END GAME SECTION
+    ═══════════════════════════════════════ -->
+    <div id="section-end" class="section-panel">
+      <div class="section-header">
+        <h2>💀 End Game</h2>
+        <div class="progress-wrap">
+          <div class="progress-label" id="label-end">0 / 0 steps</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="bar-end"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="step-list" id="steps-end">
+
+        <li class="step-item" data-section="end" data-index="0">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Max your combat stats (99 Attack / Strength / Defence / Hitpoints).</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with the fastest ways to max combat on OSRSPS — custom XP rates, boosted zones, or VIP perks.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="1">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Complete the hardest quest(s) available on the server.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="2">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Obtain the best-in-slot weapon for your primary combat style.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with the top-tier weapons available on OSRSPS (custom items, raid drops, etc.) and where to grind them.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="3">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Complete a full raid / end-game instance for the first time.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with the end-game raid or dungeon available on OSRSPS, minimum requirements, and recommended gear loadout.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="4">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Achieve a full best-in-slot gear setup for PvM.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="5">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Reach total level 2000+ (or the server's equivalent prestige milestone).</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with the total level or prestige system milestone that represents late-game progression on OSRSPS.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="6">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Obtain a rare cosmetic / prestige item from the end-game boss.</span>
+          </div>
+          <button class="info-toggle"><i class="arrow">▶</i> Additional Info</button>
+          <div class="extra-info">
+            Replace this with which cosmetics or prestige drops are available from end-game content on OSRSPS.
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="7">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Achieve max total level across all skills.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="8">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Participate in a server event and place in the top rankings.</span>
+          </div>
+        </li>
+
+        <li class="step-item" data-section="end" data-index="9">
+          <div class="step-main">
+            <input type="checkbox" class="step-checkbox">
+            <span class="step-text">Help a new player complete the early game — you're an expert now! 🏆</span>
+          </div>
+        </li>
+
+      </ul>
+      <button class="reset-btn" data-section="end">Reset End Game Progress</button>
+    </div>
+
+  </div><!-- /page-wrapper -->
+
+  <footer>
+    &copy; 2026. All rights reserved.
+  </footer>
+
+  <script>
+    const SECTIONS = ['early', 'mid', 'end'];
+
+    // ── localStorage helpers ──────────────────────
+    function storageKey(section, index) {
+      return `osrsps_guide_${section}_${index}`;
+    }
+
+    function loadChecked(section, index) {
+      return localStorage.getItem(storageKey(section, index)) === 'true';
+    }
+
+    function saveChecked(section, index, value) {
+      localStorage.setItem(storageKey(section, index), value ? 'true' : 'false');
+    }
+
+    // ── Progress bar ──────────────────────────────
+    function updateProgress(section) {
+      const items = document.querySelectorAll(`#steps-${section} .step-item`);
+      const total = items.length;
+      const done = document.querySelectorAll(`#steps-${section} .step-checkbox:checked`).length;
+
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById(`bar-${section}`).style.width = pct + '%';
+      document.getElementById(`label-${section}`).textContent = `${done} / ${total} steps`;
+    }
+
+    // ── Initialise checkboxes from localStorage ───
+    function initSection(section) {
+      const items = document.querySelectorAll(`#steps-${section} .step-item`);
+      items.forEach(item => {
+        const index = parseInt(item.dataset.index, 10);
+        const checkbox = item.querySelector('.step-checkbox');
+        const checked = loadChecked(section, index);
+
+        checkbox.checked = checked;
+        item.classList.toggle('done', checked);
+
+        checkbox.addEventListener('change', () => {
+          const isChecked = checkbox.checked;
+          item.classList.toggle('done', isChecked);
+          saveChecked(section, index, isChecked);
+          updateProgress(section);
+        });
+      });
+      updateProgress(section);
+    }
+
+    // ── Tab switching ─────────────────────────────
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.section;
+
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(`section-${target}`).classList.add('active');
+      });
+    });
+
+    // ── Collapsible Additional Info ───────────────
+    document.querySelectorAll('.info-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('open');
+        const info = btn.nextElementSibling;
+        info.classList.toggle('open');
+      });
+    });
+
+    // ── Reset buttons ─────────────────────────────
+    document.querySelectorAll('.reset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = btn.dataset.section;
+        if (!confirm(`Reset all progress for ${section.charAt(0).toUpperCase() + section.slice(1)} Game?`)) return;
+
+        const items = document.querySelectorAll(`#steps-${section} .step-item`);
+        items.forEach(item => {
+          const index = parseInt(item.dataset.index, 10);
+          const checkbox = item.querySelector('.step-checkbox');
+          checkbox.checked = false;
+          item.classList.remove('done');
+          localStorage.removeItem(storageKey(section, index));
+        });
+        updateProgress(section);
+      });
+    });
+
+    // ── Bootstrap ─────────────────────────────────
+    SECTIONS.forEach(initSection);
+  </script>
+</body>
+</html>
